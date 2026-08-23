@@ -1,0 +1,202 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { products } from "../../data/products";
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: {
+      slug: product.slug,
+    },
+    props: {
+      product,
+    },
+  }));
+}
+
+const { product } = Astro.props;
+---
+
+<Layout
+  title={`${product.name} — Nama Brand`}
+  description={product.description}
+>
+  <main>
+    <section class="product-detail">
+      <div class="container">
+        <a href="/" class="back-link">← Kembali ke beranda</a>
+
+        <div class="product-grid">
+          <div class="product-image">
+            {
+              product.image ? (
+                <img src={product.image} alt={product.name} />
+              ) : (
+                <span>{product.category}</span>
+              )
+            }
+          </div>
+
+          <div class="product-info">
+            <p class="eyebrow">{product.category}</p>
+
+            <h1>{product.name}</h1>
+
+            <p class="description">
+              {product.description}
+            </p>
+
+            <div class="actions">
+              {
+                product.whatsapp && (
+                  <a
+                    href={product.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp
+                  </a>
+                )
+              }
+
+              {
+                product.shopee && (
+                  <a
+                    href={product.shopee}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Shopee
+                  </a>
+                )
+              }
+
+              {
+                product.tokopedia && (
+                  <a
+                    href={product.tokopedia}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Tokopedia
+                  </a>
+                )
+              }
+
+              {
+                product.tiktok && (
+                  <a
+                    href={product.tiktok}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    TikTok Shop
+                  </a>
+                )
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .product-detail {
+    min-height: 100vh;
+    padding: 60px 0 120px;
+    background: #fffdfb;
+  }
+
+  .container {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 50px;
+    color: #766860;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .product-image {
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    padding: 30px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #eee5de 0%, #f7f1ec 48%, #e8ddd5 100%);
+    color: #766860;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+
+  .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .eyebrow {
+    margin: 0 0 18px;
+    color: #8a756b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  h1 {
+    margin: 0;
+    color: #292321;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  .description {
+    max-width: 500px;
+    margin: 28px 0 0;
+    color: #706660;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 36px;
+  }
+
+  .actions a {
+    padding: 13px 18px;
+    border-radius: 999px;
+    background: #292321;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (max-width: 700px) {
+    .product-detail {
+      padding: 40px 0 80px;
+    }
+
+    .product-grid {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+  }
+</style>

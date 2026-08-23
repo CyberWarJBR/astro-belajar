@@ -1,0 +1,106 @@
+---
+import ArticleCard from "./ArticleCard.astro";
+import { articles } from "../data/articles";
+---
+
+<section id="journal" class="section">
+  <div class="container">
+    <div class="journal-heading">
+      <div>
+        <p class="eyebrow">BEAUTY JOURNAL</p>
+
+        <h2>Tips, informasi & inspirasi</h2>
+      </div>
+
+      <p class="description">
+        Artikel yang membantu memahami produk dan perawatan dengan lebih baik.
+      </p>
+    </div>
+
+    <div class="articles">
+      {articles.map((article) => <ArticleCard {...article} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding: 120px 0;
+    background: #f5eee8;
+  }
+
+  .container {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .journal-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 400px);
+    gap: 80px;
+    align-items: end;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    color: #8a756b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: #8a756b;
+  }
+
+  h2 {
+    max-width: 720px;
+    margin: 0;
+    color: #292321;
+    font-size: clamp(36px, 5.5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+    font-weight: 600;
+  }
+
+  .description {
+    margin: 0;
+    color: #706660;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  @media (max-width: 700px) {
+    .section {
+      padding: 80px 0;
+    }
+
+    .journal-heading {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    .articles {
+      grid-template-columns: 1fr;
+      gap: 42px;
+      margin-top: 40px;
+    }
+
+    .description {
+      font-size: 16px;
+    }
+  }
+</style>

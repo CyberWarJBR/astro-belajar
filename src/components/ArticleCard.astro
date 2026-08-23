@@ -1,0 +1,148 @@
+---
+interface Props {
+  title: string;
+  excerpt: string;
+  category: string;
+  image: string;
+  slug: string;
+}
+
+const { title, excerpt, category, image, slug } = Astro.props;
+---
+
+<article class="article-card">
+  <a href={`/journal/${slug}`} class="image-link">
+    <div class="image-placeholder">
+      {
+        image ? (
+          <img src={image} alt={title} loading="lazy" />
+        ) : (
+          <span>{category}</span>
+        )
+      }
+    </div>
+  </a>
+
+  <div class="content">
+    <p class="category">{category}</p>
+
+    <h3>
+      <a href={`/journal/${slug}`}>{title}</a>
+    </h3>
+
+    <p class="excerpt">{excerpt}</p>
+
+    <a href={`/journal/${slug}`} class="read-link">
+      Baca artikel
+      <span>→</span>
+    </a>
+  </div>
+</article>
+
+<style>
+  .article-card {
+    min-width: 0;
+  }
+
+  .image-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .image-placeholder {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #eee5de 0%, #f7f1ec 48%, #e8ddd5 100%);
+    transition: transform 0.3s ease;
+  }
+
+  .image-link:hover .image-placeholder {
+    transform: translateY(-4px);
+  }
+
+  .image-placeholder::before {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    top: 25%;
+    left: 50%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: translate(-50%, -50%);
+  }
+
+  .image-placeholder img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .image-placeholder span {
+    position: relative;
+    z-index: 1;
+    color: #766860;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+
+  .content {
+    padding-top: 20px;
+  }
+
+  .category {
+    margin: 0 0 8px;
+    color: #9a8880;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  h3 a {
+    color: #292321;
+    text-decoration: none;
+  }
+
+  .excerpt {
+    max-width: 360px;
+    margin: 10px 0 0;
+    color: #786f6a;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .read-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: #292321;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .read-link span {
+    transition: transform 0.2s ease;
+  }
+
+  .read-link:hover span {
+    transform: translateX(4px);
+  }
+</style>

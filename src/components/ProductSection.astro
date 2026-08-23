@@ -1,0 +1,75 @@
+---
+import ProductCard from "./ProductCard.astro";
+import { products } from "../data/products";
+---
+
+<section id="produk" class="section">
+  <div class="container">
+    <p class="eyebrow">PRODUK</p>
+
+    <h2>Pilihan untuk kebutuhanmu</h2>
+
+    <div class="products">
+      {products.map((product) => <ProductCard {...product} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding: 120px 0;
+    background: #fffdfb;
+  }
+
+  .container {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    color: #8a756b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: #8a756b;
+  }
+
+  h2 {
+    max-width: 700px;
+    margin: 0;
+    color: #292321;
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  @media (max-width: 700px) {
+    .section {
+      padding: 80px 0;
+    }
+
+    .products {
+      grid-template-columns: 1fr;
+      gap: 42px;
+      margin-top: 40px;
+    }
+  }
+</style>

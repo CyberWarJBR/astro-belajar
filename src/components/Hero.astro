@@ -1,0 +1,91 @@
+<section class="hero">
+	<div class="container">
+		<p class="eyebrow">BEAUTY • CARE • LIFESTYLE</p>
+
+		<h1>
+			Temukan cara terbaik
+			<br />
+			untuk merawat dirimu.
+		</h1>
+
+		<p class="description">
+			Informasi produk, tips kecantikan, dan inspirasi perawatan
+			dalam satu tempat.
+		</p>
+
+		<div class="actions">
+			<a href="#produk" class="button primary">Lihat Produk</a>
+			<a href="#journal" class="button secondary">Baca Journal</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.container {
+		width: min(1120px, calc(100% - 40px));
+		margin: 0 auto;
+	}
+
+	.hero {
+		min-height: 650px;
+		display: flex;
+		align-items: center;
+		background: #f8f5f1;
+	}
+
+	.hero h1 {
+		max-width: 800px;
+		margin: 0;
+		font-size: clamp(42px, 7vw, 76px);
+		line-height: 1.05;
+		letter-spacing: -0.04em;
+		font-weight: 600;
+	}
+
+	.eyebrow {
+		margin: 0 0 16px;
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.15em;
+		color: #777;
+	}
+
+	.description {
+		max-width: 600px;
+		margin: 28px 0 0;
+		color: #666;
+		font-size: 18px;
+		line-height: 1.7;
+	}
+
+	.actions {
+		display: flex;
+		gap: 12px;
+		margin-top: 36px;
+	}
+
+	.button {
+		display: inline-block;
+		padding: 14px 22px;
+		border-radius: 999px;
+		text-decoration: none;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.primary {
+		color: white;
+		background: #181818;
+	}
+
+	.secondary {
+		color: #181818;
+		border: 1px solid #ccc;
+	}
+
+	@media (max-width: 700px) {
+		.hero {
+			min-height: 560px;
+		}
+	}
+</style>
